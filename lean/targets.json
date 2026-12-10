@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131641-EFE9-barker-a233176-three-row-array-generating-function",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Barker’s proposed ordinary generating function for the array counts defined below.\n\n$$F(x)=\\frac{x(11-272x-576x^2+20992x^3-53248x^4)}{(1-8x)(1-24x-256x^2+1024x^3)}.$$",
+          "title": "Barker’s OEIS A233176 generating function for three-row six-colour arrays",
+          "value": "The generating function determines the count at every width. Its denominator also gives the order-four recurrence printed in OEIS for $n\\ge 6$."
+        },
+        "zh": {
+          "statement": "证明下述数组计数的普通生成函数等于 Barker 提出的公式。\n\n$$F(x)=\\frac{x(11-272x-576x^2+20992x^3-53248x^4)}{(1-8x)(1-24x-256x^2+1024x^3)}.$$",
+          "title": "Barker 的 OEIS A233176 猜想：三行六色数组的生成函数",
+          "value": "生成函数确定任意宽度的计数。由其分母还可以得到 OEIS 所列适用于 $n\\ge 6$ 的四阶递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233176, revision 7 as identified in the archive. FORMULA, second line (“Empirical g.f.”), credited to Colin Barker on 10 October 2018. NAME defines the arrays and OFFSET (1,1) starts the sequence at width 1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined the counting sequence. Colin Barker contributed the empirical generating function on 10 October 2018. The cited TrureTuring declaration proves the identity for the literal count as an integer formal power series, with zero coefficient at width zero.",
+        "revision": "a558031200fbbf0b3be53e6d39f602842843ff3d",
+        "sha256": "bd83619929925da19daea3e922c467f26e5c0954e7e75f3ef96c2c8131293dfd"
+      },
+      "state": "preparing",
+      "target_digest": "0eb35fdcd0dcec444df63753d0e060daddeb3d4a0f0639017caaa07694b45a47"
+    }
+  }
 }
