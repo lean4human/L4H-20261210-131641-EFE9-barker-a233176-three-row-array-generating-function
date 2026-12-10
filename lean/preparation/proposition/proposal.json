@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $3\\times n$ arrays with entries in $\\{0,1,2,3,4,5\\}$ that satisfy all three conditions.",
+      "id": "array-domain",
+      "lean_fragment": "def HardinA233176Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 3 × Fin n → Fin 6 => HardinA233176Target.Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper-left entry is $0$.",
+      "id": "upper-left-zero",
+      "lean_fragment": "(∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any two entries in consecutive columns whose row indices differ by at most $1$, the entries are unequal and their sum is different from $5$. This applies to horizontal neighbours and both diagonals. Vertical neighbours in a column are unrestricted.",
+      "id": "adjacent-column-exclusion",
+      "lean_fragment": "∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 3),\n      (r.val ≤ s.val + 1 ∧ s.val ≤ r.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read each row from left to right, starting with the top row. Every occurrence of $2$, $3$, or $4$ has an earlier $1$",
+      "id": "earlier-one",
+      "lean_fragment": "∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every occurrence of $3$ has an earlier $2$. Colours may be absent.",
+      "id": "earlier-two",
+      "lean_fragment": "(A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(0)=0$",
+      "id": "empty-width",
+      "lean_fragment": "(∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $F(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$.",
+      "id": "integer-formal-series",
+      "lean_fragment": "PowerSeries.mk fun n => (HardinA233176Target.a n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(x)=\\frac{x(11-272x-576x^2+20992x^3-53248x^4)}{(1-8x)(1-24x-256x^2+1024x^3)}.$$",
+      "id": "barker-generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 8 * X) * (1 - 24 * X - 256 * X ^ 2 + 1024 * X ^ 3) *\n    (PowerSeries.mk fun n => (HardinA233176Target.a n : ℤ)) =\n      X * (11 - 272 * X - 576 * X ^ 2 + 20992 * X ^ 3 - 53248 * X ^ 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a558031200fbbf0b3be53e6d39f602842843ff3d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states Barker’s full generating-function identity for the literal normalized array count over integer formal power series.",
+      "credit": "R. H. Hardin defined A233176 in 2013. Colin Barker proposed its empirical generating function on 10 October 2018. The fixed TrureTuring declaration supplies a formal proof.",
+      "motivation": "The empirical generating function gives the number of legal three-row six-colour arrays at every width and explains the stated order-four recurrence.",
+      "statement": "Prove Barker’s proposed ordinary generating function for the array counts defined below.\n\n$$F(x)=\\frac{x(11-272x-576x^2+20992x^3-53248x^4)}{(1-8x)(1-24x-256x^2+1024x^3)}.$$",
+      "title": "Barker’s OEIS A233176 generating function for three-row six-colour arrays"
+    },
+    "zh": {
+      "contribution": "冻结目标采用逐个数组筛选得到的计数，在整数形式幂级数环中表述 Barker 的完整生成函数恒等式。",
+      "credit": "R. H. Hardin 于 2013 年定义 A233176。Colin Barker 于 2018 年 10 月 10 日提出经验生成函数。固定版本的 TrureTuring 声明给出该恒等式的形式化证明。",
+      "motivation": "经验生成函数给出每个宽度下三行六色合法数组的计数，并推出 OEIS 条目所列的四阶递推。",
+      "statement": "证明下述数组计数的普通生成函数等于 Barker 提出的公式。\n\n$$F(x)=\\frac{x(11-272x-576x^2+20992x^3-53248x^4)}{(1-8x)(1-24x-256x^2+1024x^3)}.$$",
+      "title": "Barker 的 OEIS A233176 猜想：三行六色数组的生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131641-EFE9-barker-a233176-three-row-array-generating-function",
+  "review_scope": {
+    "boundary_cases": "The first-cell existential forces an empty filtered set at width zero. Width one has no intercolumn bonds. Triggering colours may be absent.",
+    "correspondence": {
+      "conclusion": "The generating function equals Barker’s exact rational expression. The Lean proposition writes this equality after multiplying by the denominator.",
+      "correspondence": "The product denominator has constant coefficient one and is a unit over integer formal series, so clearing it preserves the equivalence.",
+      "definitions": "The rows, columns and colours are represented by Fin 3, Fin n and Fin 6. Filtering by Legal gives the cardinality defining a(n).",
+      "hypotheses": "Legal requires an upper-left zero, the exclusions on adjacent-column bonds, and both strict row-major precedence rules. Absent colours are allowed.",
+      "reviewer": "site-review-9za6JyNEb41_IxedLFO-65Oax0Nz5SnpDBZU7UqSt18",
+      "scope": "The claim covers the full three-row generating function. The same-sequence recurrence follows above degree five. The archive’s boundary-sector question has separate scope.",
+      "source_statement": "OEIS A233176 NAME defines Hardin’s arrays, OFFSET starts at one, and the second FORMULA line is Barker’s empirical ordinary generating function."
+    },
+    "dependencies": "The target uses Mathlib for finite indexing, filtered cardinality and formal power series. The submission adapter invokes the fixed TrureTuring theorem for the positive identity.",
+    "domains": "Index widths are natural numbers, colours are the six natural values zero through five, and the series coefficients are in the integers.",
+    "nonvacuity": "An array with identical rows alternating zero and one from left to right is legal at every positive width.",
+    "preparer": "site-publication-a558031200fbbf0b3be53e6d39f602842843ff3d",
+    "reviewer": "site-review-9za6JyNEb41_IxedLFO-65Oax0Nz5SnpDBZU7UqSt18",
+    "source_sha256": "bd83619929925da19daea3e922c467f26e5c0954e7e75f3ef96c2c8131293dfd",
+    "target_digest": "0eb35fdcd0dcec444df63753d0e060daddeb3d4a0f0639017caaa07694b45a47"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233176, revision 7 as identified in the archive. FORMULA, second line (“Empirical g.f.”), credited to Colin Barker on 10 October 2018. NAME defines the arrays and OFFSET (1,1) starts the sequence at width 1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the counting sequence. Colin Barker contributed the empirical generating function on 10 October 2018. The cited TrureTuring declaration proves the identity for the literal count as an integer formal power series, with zero coefficient at width zero.",
+    "revision": "a558031200fbbf0b3be53e6d39f602842843ff3d",
+    "sha256": "bd83619929925da19daea3e922c467f26e5c0954e7e75f3ef96c2c8131293dfd"
+  },
+  "source_digest": "bd83619929925da19daea3e922c467f26e5c0954e7e75f3ef96c2c8131293dfd",
+  "sources": {
+    "README.md": {
+      "sha256": "bd83619929925da19daea3e922c467f26e5c0954e7e75f3ef96c2c8131293dfd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef HardinA233176Target.normal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) : Prop :=\n  ∀ p,\n    ((A p = 2 ∨ A p = 3 ∨ A p = 4) →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 1) ∧\n    (A p = 3 →\n      ∃ q, q.1.val * n + q.2.val < p.1.val * n + p.2.val ∧ A q = 2)\n\ndef HardinA233176Target.Legal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) : Prop :=\n  (∃ j : Fin n, j.val = 0 ∧ A (0, j) = 0) ∧\n    (∀ (j : Fin n) (h : j.val + 1 < n) (r s : Fin 3),\n      (r.val ≤ s.val + 1 ∧ s.val ≤ r.val + 1) →\n      A (r, j) ≠ A (s, ⟨j.val + 1, h⟩) ∧\n        (A (r, j)).val + (A (s, ⟨j.val + 1, h⟩)).val ≠ 5) ∧ HardinA233176Target.normal A\ninstance HardinA233176Target.instDecidableNormal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) :\n    Decidable (HardinA233176Target.normal A) :=\n  inferInstanceAs (Decidable (∀ _, (_ → _) ∧ (_ → _)))\nprivate instance HardinA233176Target.instDecidableLegal {n : ℕ} (A : Fin 3 × Fin n → Fin 6) :\n    Decidable (HardinA233176Target.Legal A) := inferInstanceAs (Decidable (_ ∧ _ ∧ _))\n/-- Literal filtered count; the first-cell existential sets the empty coefficient to zero. -/\ndef HardinA233176Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin 3 × Fin n → Fin 6 => HardinA233176Target.Legal A)).card\n\ndef wishpool_target_prop : Prop :=\n  (1 - 8 * X) * (1 - 24 * X - 256 * X ^ 2 + 1024 * X ^ 3) *\n    (PowerSeries.mk fun n => (HardinA233176Target.a n : ℤ)) =\n      X * (11 - 272 * X - 576 * X ^ 2 + 20992 * X ^ 3 - 53248 * X ^ 4)\n",
+    "state": "preparing",
+    "target_digest": "0eb35fdcd0dcec444df63753d0e060daddeb3d4a0f0639017caaa07694b45a47"
+  },
+  "target_id": "proposition"
+}
