@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At width one the domain is a single column. At width zero the initial-cell test excludes the empty function.",
+      "clause": "array-domain",
+      "conclusion": "The cardinality counts each legal array exactly once and is a natural number.",
+      "definitions": "Fin 3 and Fin n index the row and column. Fin 6 represents exactly the six integer entries from zero through five.",
+      "dependencies": "Finset.univ enumerates the full finite function space and decidability of Legal allows the filter.",
+      "hypotheses": "The filter applies the three legality conditions to every function on the cell set.",
+      "nonvacuity": "For each positive width, fill every row with the alternating column entries zero and one, starting with zero. This gives a legal array.",
+      "quantifiers": "The count is defined for every natural width. Each positive width corresponds to one index in the OEIS sequence.",
+      "scope_and_credit": "The OEIS A233176 NAME and OFFSET supply the array domain and positive index range for Hardin’s sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one the unique column serves as the witness. At width zero there is no witness.",
+      "clause": "upper-left-zero",
+      "conclusion": "The conjunction requires the array entry in that column and row zero to equal the colour zero.",
+      "definitions": "Row 0 is the top row, and a Fin n column with value zero is the first column.",
+      "dependencies": "This is the first conjunct of Legal and is included in the filter defining the count.",
+      "hypotheses": "At positive width there is exactly one candidate column with value zero.",
+      "nonvacuity": "The all-zero single column has an upper-left zero and satisfies the other legality conditions.",
+      "quantifiers": "For each candidate array, the existential must hold for a column of its own width.",
+      "scope_and_credit": "The upper-left zero is explicitly part of Hardin’s OEIS NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one there is no successor column. Within a column vertical pairs lie outside the bond quantifier.",
+      "clause": "adjacent-column-exclusion",
+      "conclusion": "The entries must differ and their natural-number sum must differ from five, which excludes the complement 5 minus the left entry.",
+      "definitions": "The two inequalities are equivalent to a row-index difference of at most one. The target uses the same row for horizontal bonds and both orientations for diagonals.",
+      "dependencies": "The target uses equality on Fin 6 and addition after projection to natural values, which gives the intended ordinary sum.",
+      "hypotheses": "The witness h keeps the right endpoint inside the array. Every tested bond joins consecutive columns.",
+      "nonvacuity": "Two adjacent columns filled with zero and one respectively satisfy every tested bond, even with equal entries within each column.",
+      "quantifiers": "The universal condition covers every column with a successor and every ordered pair of row indices.",
+      "scope_and_credit": "Hardin’s NAME names horizontal, diagonal and antidiagonal neighbours. The frozen README explicitly describes the same bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If all three triggering colours are absent, the implication holds vacuously. Width one still orders the cells from the top row to the bottom row.",
+      "clause": "earlier-one",
+      "conclusion": "An earlier one is required for every triggering cell, equivalently before the first occurrence of each triggering colour that occurs.",
+      "definitions": "The index row times width plus column orders the cells by row and then by column. Strict inequality excludes the current cell.",
+      "dependencies": "The rule is the first implication of normal, which is the final conjunct of Legal.",
+      "hypotheses": "The antecedent is the disjunction that the current colour equals two, three or four.",
+      "nonvacuity": "The width-one column with entries zero, one and four from top to bottom exercises the rule and is legal.",
+      "quantifiers": "The implication is universal over cells p. For each triggering cell, an earlier cell q of the same array is required.",
+      "scope_and_credit": "The precedence of one over two, three and four comes from Hardin’s row-major condition in NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When three is absent, this implication introduces no existence requirement. Colours may therefore be missing.",
+      "clause": "earlier-two",
+      "conclusion": "Each occurrence of three comes after a two, which itself comes after a one by the first implication.",
+      "definitions": "The strict comparison again uses row times width plus column, with the columns increasing within each row.",
+      "dependencies": "The second implication belongs to the same normal predicate and uses the same finite array and cell order.",
+      "hypotheses": "Colour three triggers both precedence implications. The witness for the earlier one and the witness for the earlier two carry different colours.",
+      "nonvacuity": "The width-two array with rows (0,1), (0,2), (0,3) is legal and has a three. Its two precedes the three and follows the one in row-major order.",
+      "quantifiers": "For each cell carrying three there must exist an earlier cell carrying two. Witnesses can be reused across cells.",
+      "scope_and_credit": "The requirement that two precede three in row-major order is explicit in Hardin’s NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS offset (1,1) gives first index one. The zero extension supplies the missing constant coefficient.",
+      "clause": "empty-width",
+      "conclusion": "Fin 0 has no element, so Legal is false at width zero and the filtered cardinality is zero.",
+      "definitions": "The constant coefficient is the cardinality of the filter at n equal to zero.",
+      "dependencies": "The result follows from emptiness of Fin 0 and the first conjunct of Legal.",
+      "hypotheses": "The initial-cell requirement applies to every array in the filter, including the empty function at width zero.",
+      "nonvacuity": "The empty cardinality is confined to the extension at width zero. The all-zero width-one column is legal.",
+      "quantifiers": "The extension specifies the single index n equal to zero. Positive widths retain the original quantification.",
+      "scope_and_credit": "Width zero is the frozen manuscript and archive convention. OEIS only specifies indices from one, and Barker’s numerator has a factor x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and one indices give the constant and linear coefficients. Formal series need no analytic convergence.",
+      "clause": "integer-formal-series",
+      "conclusion": "The series has coefficient a(n) at x to the power n, as stated in the frozen manuscript.",
+      "definitions": "PowerSeries.mk builds the formal power series from the natural counts coerced to integers.",
+      "dependencies": "The Mathlib PowerSeries constructor takes the integer-valued coefficient function as its argument.",
+      "hypotheses": "Every coefficient uses the same literal count and the width-zero convention.",
+      "nonvacuity": "The width-one legal column gives a positive coefficient, so the series is nonzero.",
+      "quantifiers": "The coefficient function is defined at every natural index, including zero and all positive widths.",
+      "scope_and_credit": "The formal-series expansion expresses the ordinary generating function of Hardin’s sequence used in Barker’s FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator has zero constant coefficient. Its degree five gives the homogeneous order-four recurrence at every width at least six.",
+      "clause": "barker-generating-function",
+      "conclusion": "Multiplying the displayed fraction by its unit denominator yields exactly the Lean identity. Multiplying by its inverse gives the original direction.",
+      "definitions": "The two denominator factors and the numerator, including the leading variable and every sign and power, appear verbatim as polynomials in X.",
+      "dependencies": "The translation uses the formal-series inverse of a unit and the literal coefficient function supplied by the preceding clauses.",
+      "hypotheses": "Each denominator factor has constant coefficient one, so their product is a unit in the integer formal power series ring.",
+      "nonvacuity": "The denominator has constant coefficient one and the numerator has linear coefficient eleven, so the identity determines a nontrivial all-width sequence.",
+      "quantifiers": "The equality of formal series fixes every coefficient in one proposition over all natural widths.",
+      "scope_and_credit": "Barker supplied the empirical generating function on 10 October 2018. The fixed TrureTuring result proves the positive identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4a86af2da49c90e69e6e8e88be39d851a985a5ba8605ddf30eb8e9e82414ad0",
+  "repository": "lean4human/L4H-20261210-131641-EFE9-barker-a233176-three-row-array-generating-function",
+  "reviewer_operation": "site-review-9za6JyNEb41_IxedLFO-65Oax0Nz5SnpDBZU7UqSt18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers Hardin’s array domain and all three conditions in NAME, the first index in OFFSET, and the entire fraction credited to Barker in FORMULA. The eight paired clauses account for both row-major implications, the manuscript’s zero extension, the power-series coefficient function and the identity in both forms. For the same sequence the first FORMULA line follows by taking coefficients above the degree-five numerator. The archive separately asks for a structural explanation of the denominator factors, which has a different conclusion.",
+  "source_digest": "bd83619929925da19daea3e922c467f26e5c0954e7e75f3ef96c2c8131293dfd",
+  "target_id": "proposition"
+}
